@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Capo Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Hero: logo, description, steps, input -->
+  <div class="hero">
+
+    <div class="logo">
+      <span class="logo-capo">CAPO</span>
+      <span class="logo-visualizer">VISUALIZER</span>
+    </div>
+
+    <p class="how-to-intro">You found a song you love, looked up the chords — and they look impossible. Barre chords everywhere, awkward stretches, nothing feels right. Enter your chords, move the capo slider, and find the easiest way to play the song in the same key.</p>
+
+    <ol class="how-to-steps">
+      <li>
+        <span class="step-number">1</span>
+        <div><strong>Enter the chords</strong> — type chords separated by spaces, e.g. <span class="how-to-code">D# A#m C# G#</span></div>
+      </li>
+      <li>
+        <span class="step-number">2</span>
+        <div><strong>Move the capo slider</strong> — chord shapes update in real time</div>
+      </li>
+      <li>
+        <span class="step-number">3</span>
+        <div><strong>Find the most <span class="how-to-green">green</span></strong> — green is easy, yellow moderate, red is advanced. Tip: try sliding the capo to fret 1 for the chords in step 1</div>
+      </li>
+      <li>
+        <span class="step-number">4</span>
+        <div><strong>Clip your capo there </strong> — play the shapes shown and you're done</div>
+      </li>
+    </ol>
+
+    <!-- Chord Input -->
+    <div class="autocomplete-wrapper">
+      <input type="text" id="chordInput" class="chord-input" placeholder="Enter chords like D# A#m C# G#" autocomplete="off" spellcheck="false" />
+      <div id="autocompleteHint" class="autocomplete-hint"></div>
+    </div>
+
+  </div>
+
+  <!-- Tool -->
+  <div class="page-layout">
+    <div class="main-content">
+
+      <!-- Guitar Neck -->
+      <div class="guitar-container">
+        <div class="neck">
+
+          <div class="frets">
+            <div class="fret"></div>
+            <div class="fret"></div>
+            <div class="fret"></div>
+            <div class="fret"></div>
+            <div class="fret"></div>
+            <div class="fret"></div>
+            <div class="fret"></div>
+            <div class="fret"></div>
+            <div class="fret"></div>
+            <div class="fret"></div>
+            <div class="fret"></div>
+            <div class="fret"></div>
+          </div>
+
+          <div class="strings">
+            <div class="string"></div>
+            <div class="string"></div>
+            <div class="string"></div>
+            <div class="string"></div>
+            <div class="string"></div>
+            <div class="string"></div>
+          </div>
+
+          <div class="nut"></div>
+
+          <div class="fret-dots">
+            <div class="fret-dot" style="left: calc(2.5 / 12 * 100%)"></div>
+            <div class="fret-dot" style="left: calc(4.5 / 12 * 100%)"></div>
+            <div class="fret-dot" style="left: calc(6.5 / 12 * 100%)"></div>
+            <div class="fret-dot" style="left: calc(8.5 / 12 * 100%)"></div>
+            <div class="fret-dot double" style="left: calc(11.5 / 12 * 100%)"></div>
+          </div>
+
+          <div id="capo" class="capo"></div>
+
+        </div>
+
+        <input type="range" id="capoSlider" min="0" max="12" value="0" />
+        <div class="label">Capo Fret: <span id="capoValue">0</span></div>
+      </div>
+
+      <!-- Chord Output -->
+      <div id="output"></div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

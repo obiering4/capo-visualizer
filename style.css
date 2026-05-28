@@ -1,0 +1,803 @@
+body {
+  margin: 0;
+  padding: 0 60px 60px;
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  background: #121212;
+  color: white;
+}
+
+/* Hero section */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  padding-top: 48px;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.logo-capo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 72px;
+  letter-spacing: -0.02em;
+  color: white;
+}
+
+.logo-visualizer {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 300;
+  font-size: 18px;
+  letter-spacing: 0.35em;
+  color: #c9a86a;
+  text-transform: uppercase;
+}
+
+/* Page layout */
+.page-layout {
+  position: relative;
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar {
+  width: 200px;
+  position: fixed;
+  top: 80px;
+  right: 28px;
+  flex-shrink: 0;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+
+
+.how-to-intro {
+  font-size: 14px;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.45);
+  margin: 0 0 24px;
+  max-width: 560px;
+}
+
+.how-to-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  width: 100%;
+}
+
+.how-to-steps li {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  background: #1e1e22;
+  border: 1px solid #3f3f46;
+  border-radius: 10px;
+  padding: 14px 10px;
+}
+
+.step-number {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  color: #c9a86a;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.how-to-steps strong {
+  color: rgba(255,255,255,0.7);
+  font-size: 12px;
+  display: block;
+}
+
+.how-to-steps div {
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.5;
+}
+
+.how-to-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: #27272a;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: rgba(255,255,255,0.7);
+}
+
+.how-to-green {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+/* Hidden utility */
+.hidden {
+  display: none !important;
+}
+
+/* Advanced toggle — pinned top right */
+.mode-toggle {
+  position: fixed;
+  top: 20px;
+  right: 28px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #1e1e22;
+  border: 1px solid #3f3f46;
+  border-radius: 999px;
+  padding: 8px 14px;
+  color: rgba(255,255,255,0.45);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.mode-toggle:hover { color: rgba(255,255,255,0.7); border-color: #52525b; }
+.mode-toggle.active { color: #c9a86a; border-color: #c9a86a; }
+
+.toggle-track {
+  width: 36px;
+  height: 20px;
+  background: #3f3f46;
+  border-radius: 10px;
+  position: relative;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.mode-toggle.active .toggle-track { background: #c9a86a; }
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.2s;
+}
+
+.mode-toggle.active .toggle-thumb { transform: translateX(16px); }
+
+/* Toolbar — houses the chord input */
+.advanced-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-label {
+  font-size: 13px;
+  opacity: 0.5;
+  margin-right: 2px;
+}
+
+.transpose-btn {
+  background: #27272a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.transpose-btn:hover { background: #3f3f46; }
+.transpose-btn:active { background: #c9a86a; color: #111; }
+
+/* Autocomplete wrapper */
+.autocomplete-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 24px;
+  width: 100%;
+}
+
+.chord-input {
+  width: 400px;
+  max-width: 100%;
+  padding: 12px;
+  font-size: 20px;
+  border-radius: 6px;
+  border: none;
+  background: #27272a;
+  color: white;
+  box-sizing: border-box;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.autocomplete-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-left: 2px;
+  min-height: 26px;
+}
+
+.hint-tab {
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  margin-right: 4px;
+}
+
+.progression-chip {
+  background: rgba(201,168,106,0.12);
+  border: 1px solid rgba(201,168,106,0.35);
+  color: #c9a86a;
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.progression-chip:hover {
+  background: rgba(201,168,106,0.25);
+}
+
+/* Chord input */
+input[type="text"] {
+  width: 400px;
+  padding: 12px;
+  font-size: 20px;
+  border-radius: 6px;
+  border: none;
+  background: #27272a;
+  color: white;
+}
+
+/* Container */
+.guitar-container {
+  width: 100%;
+  margin-top: 30px;
+}
+
+/* Guitar neck */
+.neck {
+  position: relative;
+  height: 100px;
+  background: linear-gradient(90deg, #3b2a1a, #4a3320);
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+/* Frets container */
+.frets {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+/* Each fret segment */
+.fret {
+  flex: 1;
+  position: relative;
+  border-right: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.fret::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: rgba(220, 220, 220, 0.35);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Guitar strings */
+.strings {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.string {
+  width: 100%;
+  border-radius: 999px;
+}
+
+.string:nth-child(1) { height: 0.75px; background: linear-gradient(90deg, #c8c8c8, #f0f0f0, #c8c8c8); opacity: 0.9; }
+.string:nth-child(2) { height: 1px; background: linear-gradient(90deg, #c0c0c0, #ececec, #c0c0c0); opacity: 0.9; }
+.string:nth-child(3) { height: 1.5px; background: linear-gradient(90deg, #b8b8b8, #e8e8e8, #b8b8b8); opacity: 0.85; }
+.string:nth-child(4) { height: 2px; background: linear-gradient(90deg, #b0b0b0, #e4e4e4, #b0b0b0); opacity: 0.8; }
+.string:nth-child(5) { height: 2.5px; background: linear-gradient(90deg, #a8a8a8, #dedede, #a8a8a8); opacity: 0.75; }
+.string:nth-child(6) { height: 3px; background: linear-gradient(90deg, #a0a0a0, #d8d8d8, #a0a0a0); opacity: 0.75; }
+
+/* Nut */
+.nut {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 3px 0 0 3px;
+  z-index: 5;
+}
+
+/* Fret indicator dots */
+.fret-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fret-dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.fret-dot.double::before,
+.fret-dot.double::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.fret-dot.double::before {
+  top: calc(50% - 18px);
+}
+
+.fret-dot.double::after {
+  top: calc(50% + 18px);
+}
+
+.fret-dot.double {
+  background: transparent;
+}
+
+/* Capo */
+.capo {
+  position: absolute;
+  top: 0;
+  width: 20px;
+  height: 100%;
+  background: #111;
+  border-radius: 6px;
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.6),
+    inset 0 0 6px rgba(255, 255, 255, 0.08);
+  transition: left 0.1s ease;
+  z-index: 6;
+}
+
+/* Slider */
+input[type="range"] {
+  width: 100%;
+  margin-top: 18px;
+  accent-color: #c9a86a;
+}
+
+/* Fret label */
+.label {
+  margin-top: 10px;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* Chord output */
+#output {
+  margin-top: 30px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.chordBox {
+  background-color: #27272a;
+  padding: 12px 20px 16px;
+  border-radius: 10px;
+  font-size: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.difficulty-easy   { border-color: #4ade80; }
+.difficulty-medium { border-color: #facc15; }
+.difficulty-hard   { border-color: #f87171; }
+
+.chord-actual-label,
+.chord-shape-label {
+  font-size: 12px;
+  opacity: 0.5;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 8px;
+}
+
+.chord-actual {
+  font-size: 22px;
+  margin-bottom: 2px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.chord-shape {
+  font-size: 26px;
+  font-weight: 500;
+  color: #c9a86a;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.chord-diagram {
+  margin-top: 12px;
+}
+
+.voicing-cycle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.voicing-btn {
+  background: none;
+  border: 1px solid #3f3f46;
+  color: rgba(255,255,255,0.5);
+  border-radius: 4px;
+  width: 22px;
+  height: 22px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.voicing-btn:hover {
+  border-color: #c9a86a;
+  color: #c9a86a;
+}
+
+.voicing-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  min-width: 40px;
+  text-align: center;
+}
+
+.barre-indicator {
+  margin-top: 14px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  padding: 4px 10px;
+  text-align: center;
+}
+
+/* Suggestions sidebar */
+#suggestions {
+  margin-top: 0;
+}
+
+.suggestions-title {
+  font-size: 16px;
+  opacity: 0.55;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+}
+
+.suggestion-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.suggestionCard {
+  background: #1e1e22;
+  border: 1.5px solid #3f3f46;
+  border-radius: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.suggestionCard:hover {
+  border-color: #c9a86a;
+  background: #232320;
+}
+
+.suggestionCard.active {
+  border-color: #c9a86a;
+  background: #2a2618;
+}
+
+.suggestionCard .fret-label {
+  font-size: 22px;
+  font-weight: bold;
+  color: #c9a86a;
+  margin-bottom: 6px;
+}
+
+.suggestionCard .fret-sublabel {
+  font-size: 13px;
+  opacity: 0.5;
+  margin-bottom: 10px;
+}
+
+.suggestionCard .shape-list {
+  font-size: 14px;
+  opacity: 0.85;
+  line-height: 1.7;
+}
+
+.difficulty-bar {
+  display: flex;
+  gap: 3px;
+  margin-top: 10px;
+}
+
+.difficulty-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3f3f46;
+}
+
+.difficulty-dot.lit {
+  background: #c9a86a;
+}
+/* =====================
+   RESPONSIVE / MOBILE
+   ===================== */
+@media (max-width: 768px) {
+
+  /* Body padding */
+  body {
+    padding: 0 16px 40px;
+  }
+
+  /* Hero */
+  .hero {
+    padding-top: 28px;
+    margin-bottom: 28px;
+  }
+
+  /* Logo */
+  .logo-capo {
+    font-size: 48px;
+  }
+
+  .logo-visualizer {
+    font-size: 14px;
+    letter-spacing: 0.25em;
+  }
+
+  .logo {
+    margin-bottom: 16px;
+  }
+
+  /* How to intro */
+  .how-to-intro {
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  /* How to steps — stack vertically on mobile */
+  .how-to-steps {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .how-to-steps li {
+    flex-direction: row;
+    text-align: left;
+    padding: 10px 12px;
+  }
+
+  /* Input */
+  .chord-input {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .autocomplete-wrapper {
+    width: 100%;
+  }
+
+  /* Page layout — single column */
+  .page-layout {
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+  }
+
+  .main-content {
+    width: 100%;
+    flex: none;
+  }
+
+  /* Guitar neck */
+  .guitar-container {
+    width: 100%;
+    margin-top: 20px;
+    box-sizing: border-box;
+  }
+
+  .neck {
+    height: 70px;
+    border-radius: 8px;
+    width: 100%;
+  }
+
+  /* Strings */
+  .strings {
+    padding: 10px 0;
+  }
+
+  /* Fret dots — smaller */
+  .fret-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .fret-dot.double::before,
+  .fret-dot.double::after {
+    width: 7px;
+    height: 7px;
+  }
+
+  .fret-dot.double::before {
+    top: calc(50% - 13px);
+  }
+
+  .fret-dot.double::after {
+    top: calc(50% + 13px);
+  }
+
+  /* Capo */
+  .capo {
+    width: 10px !important;
+  }
+
+  /* Slider label */
+  .label {
+    font-size: 14px;
+  }
+
+  /* Chord output */
+  #output {
+    gap: 8px;
+  }
+
+  .chordBox {
+    padding: 10px 14px 12px;
+  }
+
+  .chord-actual {
+    font-size: 16px;
+  }
+
+  .chord-shape {
+    font-size: 20px;
+  }
+
+  /* Advanced toggle */
+  .mode-toggle {
+    top: 12px;
+    right: 16px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  /* Sidebar — flow naturally below chord output on mobile */
+  .sidebar {
+    position: static;
+    width: 100%;
+    max-height: none;
+    overflow-y: visible;
+    margin-top: 24px;
+  }
+
+  .suggestion-cards {
+    flex-direction: column;
+  }
+
+  .suggestionCard {
+    padding: 10px 12px;
+  }
+
+  .fret-label {
+    font-size: 18px;
+  }
+
+  .shape-list {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .logo-capo {
+    font-size: 38px;
+  }
+
+  .how-to-steps {
+    font-size: 11px;
+  }
+
+  .chord-input {
+    font-size: 15px;
+    padding: 10px;
+  }
+}
